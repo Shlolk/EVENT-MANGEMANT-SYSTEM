@@ -56,6 +56,13 @@ export const config = {
     max: parseInt(process.env.RATE_LIMIT_MAX || '100', 10),
   },
 
+  firebase: {
+    serviceAccountPath: process.env.GOOGLE_APPLICATION_CREDENTIALS || '',
+    serviceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '',
+    databaseURL: process.env.FIREBASE_DATABASE_URL || '',
+    storageBucket: process.env.FIREBASE_STORAGE_BUCKET || '',
+  },
+
   upload: {
     dir: process.env.UPLOAD_DIR || 'uploads',
     maxFileSize: parseInt(process.env.MAX_FILE_SIZE || '5242880', 10),

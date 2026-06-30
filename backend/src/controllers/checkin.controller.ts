@@ -14,7 +14,7 @@ export class CheckInController {
 
   async checkIn(req: Request, res: Response, next: NextFunction) {
     try {
-      const result = await checkInService.checkIn(req.params.registrationId, req.user!.userId, {
+      const result = await checkInService.checkIn((req.params.registrationId as string), req.user!.userId, {
         isLateEntry: req.body.isLateEntry,
         notes: req.body.notes,
         deviceInfo: req.headers['user-agent'],
@@ -30,7 +30,7 @@ export class CheckInController {
     try {
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 50;
-      const result = await checkInService.getEventCheckIns(req.params.eventId, page, limit);
+      const result = await checkInService.getEventCheckIns((req.params.eventId as string), page, limit);
       sendSuccess(res, { data: result.checkIns, meta: result.pagination });
     } catch (error) {
       next(error);
@@ -39,7 +39,7 @@ export class CheckInController {
 
   async getAttendanceStats(req: Request, res: Response, next: NextFunction) {
     try {
-      const stats = await checkInService.getAttendanceStats(req.params.eventId);
+      const stats = await checkInService.getAttendanceStats((req.params.eventId as string));
       sendSuccess(res, { data: stats });
     } catch (error) {
       next(error);

@@ -1,4 +1,3 @@
-import { Prisma } from '@prisma/client';
 import { prisma } from '../prisma/client';
 import { AppError, NotFoundError, ForbiddenError } from '../utils/errors';
 import { logger } from '../config/logger';
@@ -97,7 +96,7 @@ export class EventService {
       organizerId,
     } = query;
 
-    const where: Prisma.EventWhereInput = {};
+    const where: any = {};
 
     if (organizerId) {
       where.organizerId = organizerId;
@@ -135,7 +134,7 @@ export class EventService {
       where.isPublic = isPublic;
     }
 
-    const orderBy: Prisma.EventOrderByWithRelationInput = {};
+    const orderBy: any = {};
     switch (sortBy) {
       case 'date':
         orderBy.startDate = sortOrder;

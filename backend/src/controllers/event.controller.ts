@@ -33,7 +33,7 @@ export class EventController {
 
   async findBySlug(req: Request, res: Response, next: NextFunction) {
     try {
-      const event = await eventService.findBySlug(req.params.slug);
+      const event = await eventService.findBySlug((req.params.slug as string));
       sendSuccess(res, { data: event });
     } catch (error) {
       next(error);
@@ -42,7 +42,7 @@ export class EventController {
 
   async findById(req: Request, res: Response, next: NextFunction) {
     try {
-      const event = await eventService.findById(req.params.id);
+      const event = await eventService.findById((req.params.id as string));
       sendSuccess(res, { data: event });
     } catch (error) {
       next(error);
@@ -51,7 +51,7 @@ export class EventController {
 
   async update(req: Request, res: Response, next: NextFunction) {
     try {
-      const event = await eventService.update(req.params.id, req.body, req.user!.userId);
+      const event = await eventService.update((req.params.id as string), req.body, req.user!.userId);
       sendSuccess(res, { data: event, message: 'Event updated' });
     } catch (error) {
       next(error);
@@ -60,7 +60,7 @@ export class EventController {
 
   async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      await eventService.delete(req.params.id, req.user!.userId);
+      await eventService.delete((req.params.id as string), req.user!.userId);
       sendNoContent(res);
     } catch (error) {
       next(error);
@@ -69,7 +69,7 @@ export class EventController {
 
   async updateStatus(req: Request, res: Response, next: NextFunction) {
     try {
-      const event = await eventService.updateStatus(req.params.id, req.body.status, req.user!.userId);
+      const event = await eventService.updateStatus((req.params.id as string), req.body.status, req.user!.userId);
       sendSuccess(res, { data: event, message: `Event ${req.body.status.toLowerCase()}` });
     } catch (error) {
       next(error);
@@ -78,7 +78,7 @@ export class EventController {
 
   async duplicate(req: Request, res: Response, next: NextFunction) {
     try {
-      const event = await eventService.duplicate(req.params.id, req.user!.userId);
+      const event = await eventService.duplicate((req.params.id as string), req.user!.userId);
       sendCreated(res, event, 'Event duplicated');
     } catch (error) {
       next(error);

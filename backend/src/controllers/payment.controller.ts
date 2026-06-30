@@ -25,7 +25,7 @@ export class PaymentController {
 
   async refund(req: Request, res: Response, next: NextFunction) {
     try {
-      const payment = await paymentService.processRefund(req.params.registrationId, req.body.reason);
+      const payment = await paymentService.processRefund((req.params.registrationId as string), req.body.reason);
       sendSuccess(res, { data: payment, message: 'Refund processed' });
     } catch (error) {
       next(error);
@@ -34,7 +34,7 @@ export class PaymentController {
 
   async getPayment(req: Request, res: Response, next: NextFunction) {
     try {
-      const payment = await paymentService.getPaymentByRegistration(req.params.registrationId);
+      const payment = await paymentService.getPaymentByRegistration((req.params.registrationId as string));
       sendSuccess(res, { data: payment });
     } catch (error) {
       next(error);

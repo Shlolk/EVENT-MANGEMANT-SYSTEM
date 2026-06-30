@@ -27,7 +27,7 @@ export class RegistrationController {
     try {
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 50;
-      const result = await registrationService.findByEvent(req.params.eventId, page, limit);
+      const result = await registrationService.findByEvent((req.params.eventId as string), page, limit);
       sendSuccess(res, { data: result.registrations, meta: result.pagination });
     } catch (error) {
       next(error);
@@ -36,7 +36,7 @@ export class RegistrationController {
 
   async cancel(req: Request, res: Response, next: NextFunction) {
     try {
-      const registration = await registrationService.cancel(req.params.id, req.user!.userId);
+      const registration = await registrationService.cancel((req.params.id as string), req.user!.userId);
       sendSuccess(res, { data: registration, message: 'Registration cancelled' });
     } catch (error) {
       next(error);
@@ -45,7 +45,7 @@ export class RegistrationController {
 
   async getStats(req: Request, res: Response, next: NextFunction) {
     try {
-      const stats = await registrationService.getRegistrationStats(req.params.eventId);
+      const stats = await registrationService.getRegistrationStats((req.params.eventId as string));
       sendSuccess(res, { data: stats });
     } catch (error) {
       next(error);
@@ -56,7 +56,7 @@ export class RegistrationController {
     try {
       const { prisma } = await import('../prisma/client');
       const registration = await prisma.registration.findUnique({
-        where: { id: req.params.id },
+        where: { id: (req.params.id as string) },
         include: {
           event: true,
           ticket: true,
