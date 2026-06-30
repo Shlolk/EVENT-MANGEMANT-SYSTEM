@@ -1,0 +1,153 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: [
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: '#eeeffd',
+          100: '#d0d1fb',
+          200: '#a8aaf7',
+          300: '#7c7df2',
+          400: '#5b5ceb',
+          500: '#4a4ad1',
+          600: '#3b3bb5',
+          700: '#2e2e94',
+          800: '#232373',
+          900: '#1a1a54',
+        },
+        secondary: {
+          50: '#f3e8ff',
+          100: '#e0cffc',
+          200: '#c39ff9',
+          300: '#a36ff5',
+          400: '#7c3aed',
+          500: '#6d28d9',
+          600: '#5b21b6',
+          700: '#4c1d95',
+          800: '#3b1368',
+          900: '#2d0a4a',
+        },
+        surface: {
+          DEFAULT: '#0F172A',
+          light: '#1E293B',
+          lighter: '#334155',
+          card: '#1E293B',
+          border: '#2D3A4E',
+        },
+        success: {
+          DEFAULT: '#22C55E',
+          50: '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
+          700: '#15803d',
+        },
+        warning: {
+          DEFAULT: '#F59E0B',
+          50: '#fffbeb',
+          100: '#fef3c7',
+          200: '#fde68a',
+          300: '#fcd34d',
+          400: '#fbbf24',
+          500: '#f59e0b',
+          600: '#d97706',
+        },
+        danger: {
+          DEFAULT: '#EF4444',
+          50: '#fef2f2',
+          100: '#fee2e2',
+          200: '#fecaca',
+          300: '#fca5a5',
+          400: '#f87171',
+          500: '#ef4444',
+          600: '#dc2626',
+        },
+      },
+      fontFamily: {
+        heading: ['Poppins', 'system-ui', 'sans-serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        DEFAULT: '16px',
+        sm: '8px',
+        md: '12px',
+        lg: '16px',
+        xl: '24px',
+      },
+      spacing: {
+        '18': '4.5rem',
+        '22': '5.5rem',
+        '30': '7.5rem',
+      },
+      boxShadow: {
+        'glass': '0 8px 32px rgba(0, 0, 0, 0.12)',
+        'glass-lg': '0 16px 48px rgba(0, 0, 0, 0.18)',
+        'soft': '0 2px 8px rgba(0, 0, 0, 0.06)',
+        'soft-md': '0 4px 16px rgba(0, 0, 0, 0.08)',
+        'soft-lg': '0 8px 32px rgba(0, 0, 0, 0.10)',
+        'glow': '0 0 20px rgba(91, 92, 235, 0.15)',
+        'glow-lg': '0 0 40px rgba(91, 92, 235, 0.25)',
+      },
+      backdropBlur: {
+        'glass': '20px',
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.5s ease-out',
+        'fade-up': 'fadeUp 0.5s ease-out',
+        'slide-in-right': 'slideInRight 0.3s ease-out',
+        'slide-in-left': 'slideInLeft 0.3s ease-out',
+        'scale-in': 'scaleIn 0.3s ease-out',
+        'float': 'float 3s ease-in-out infinite',
+        'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+        'shimmer': 'shimmer 2s linear infinite',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        slideInRight: {
+          '0%': { transform: 'translateX(100%)', opacity: '0' },
+          '100%': { transform: 'translateX(0)', opacity: '1' },
+        },
+        slideInLeft: {
+          '0%': { transform: 'translateX(-100%)', opacity: '0' },
+          '100%': { transform: 'translateX(0)', opacity: '1' },
+        },
+        scaleIn: {
+          '0%': { transform: 'scale(0.9)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        pulseSoft: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.7' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'glass-gradient': 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%)',
+      },
+    },
+  },
+  plugins: [require('tailwindcss-animate')],
+};
