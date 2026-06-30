@@ -29,7 +29,7 @@ export class NotificationController {
   async markAsRead(req: Request, res: Response, next: NextFunction) {
     try {
       await prisma.notification.updateMany({
-        where: { id: { in: req.body.ids || [req.params.id] }, userId: req.user!.userId },
+        where: { id: { in: req.body.ids || [(req.params.id as string)] }, userId: req.user!.userId },
         data: { isRead: true, readAt: new Date() },
       });
       sendSuccess(res, { message: 'Notifications marked as read' });

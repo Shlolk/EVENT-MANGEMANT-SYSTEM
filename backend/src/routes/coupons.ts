@@ -39,7 +39,7 @@ router.get('/', authorize('ORGANIZER', 'ADMINISTRATOR'), async (req, res, next) 
 
 router.get('/validate/:code', async (req, res, next) => {
   try {
-    const coupon = await prisma.coupon.findUnique({ where: { code: req.params.code.toUpperCase() } });
+    const coupon = await prisma.coupon.findUnique({ where: { code: (req.params.code as string).toUpperCase() } });
     if (!coupon || !coupon.isActive) {
       return sendSuccess(res, { data: { valid: false, message: 'Invalid coupon code' } });
     }
@@ -52,7 +52,7 @@ router.get('/validate/:code', async (req, res, next) => {
 
 router.delete('/:id', authorize('ORGANIZER', 'ADMINISTRATOR'), async (req, res, next) => {
   try {
-    await prisma.coupon.update({ where: { id: req.params.id }, data: { isActive: false } });
+    await prisma.coupon.update({ where: { id: (req.params.id as string) }, data: { isActive: false } });
     sendNoContent(res);
   } catch (error) { next(error); }
 });

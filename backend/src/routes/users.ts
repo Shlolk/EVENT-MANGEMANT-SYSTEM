@@ -43,7 +43,7 @@ router.get('/', authorize('ADMINISTRATOR'), async (req, res, next) => {
 router.patch('/:id/status', authorize('ADMINISTRATOR'), async (req, res, next) => {
   try {
     const user = await prisma.user.update({
-      where: { id: req.params.id },
+      where: { id: (req.params.id as string) },
       data: { isActive: req.body.isActive },
     });
     sendSuccess(res, { data: user, message: 'User status updated' });
@@ -53,7 +53,7 @@ router.patch('/:id/status', authorize('ADMINISTRATOR'), async (req, res, next) =
 router.patch('/:id/role', authorize('ADMINISTRATOR'), async (req, res, next) => {
   try {
     const user = await prisma.user.update({
-      where: { id: req.params.id },
+      where: { id: (req.params.id as string) },
       data: { role: req.body.role },
     });
     sendSuccess(res, { data: user, message: 'User role updated' });
@@ -63,11 +63,11 @@ router.patch('/:id/role', authorize('ADMINISTRATOR'), async (req, res, next) => 
 router.get('/:id', async (req, res, next) => {
   try {
     // Users can view their own profile, admin can view any
-    if (req.user?.userId !== req.params.id && req.user?.role !== 'ADMINISTRATOR') {
+    if (req.user?.userId !== (req.params.id as string) && req.user?.role !== 'ADMINISTRATOR') {
       return res.status(403).json({ success: false, message: 'Forbidden' });
     }
     const user = await prisma.user.findUnique({
-      where: { id: req.params.id },
+      where: { id: (req.params.id as string) },
       select: { id: true, email: true, firstName: true, lastName: true, role: true, phone: true, avatar: true, bio: true, isVerified: true, createdAt: true },
     });
     sendSuccess(res, { data: user });

@@ -1,7 +1,8 @@
 import app from './app';
 import { config } from './config';
 import { logger } from './config/logger';
-import { prisma } from './prisma/client';
+
+let shuttingDown = false;
 
 const server = app.listen(config.port, () => {
   logger.info(`Server running in ${config.env} mode on port ${config.port}`);
@@ -10,10 +11,11 @@ const server = app.listen(config.port, () => {
 });
 
 const gracefulShutdown = async (signal: string) => {
+  if (shuttingDown) return;
+  shuttingDown = true;
   logger.info(`${signal} received. Shutting down gracefully...`);
-  server.close(async () => {
-    await prisma.$disconnect();
-    logger.info('Database disconnected. Server closed.');
+  server.close(() => {
+    logger.info('Server closed.');
     process.exit(0);
   });
   setTimeout(() => {

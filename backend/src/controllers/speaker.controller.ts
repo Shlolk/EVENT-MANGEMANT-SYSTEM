@@ -15,9 +15,9 @@ export class SpeakerController {
 
   async update(req: Request, res: Response, next: NextFunction) {
     try {
-      const speaker = await prisma.speaker.findUnique({ where: { id: req.params.id } });
+      const speaker = await prisma.speaker.findUnique({ where: { id: (req.params.id as string) } });
       if (!speaker) throw new NotFoundError('Speaker');
-      const updated = await prisma.speaker.update({ where: { id: req.params.id }, data: req.body });
+      const updated = await prisma.speaker.update({ where: { id: (req.params.id as string) }, data: req.body });
       sendSuccess(res, { data: updated, message: 'Speaker updated' });
     } catch (error) {
       next(error);
@@ -26,7 +26,7 @@ export class SpeakerController {
 
   async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      await prisma.speaker.delete({ where: { id: req.params.id } });
+      await prisma.speaker.delete({ where: { id: (req.params.id as string) } });
       sendNoContent(res);
     } catch (error) {
       next(error);
@@ -36,7 +36,7 @@ export class SpeakerController {
   async getByEvent(req: Request, res: Response, next: NextFunction) {
     try {
       const speakers = await prisma.speaker.findMany({
-        where: { eventId: req.params.eventId },
+        where: { eventId: (req.params.eventId as string) },
         orderBy: { order: 'asc' },
       });
       sendSuccess(res, { data: speakers });

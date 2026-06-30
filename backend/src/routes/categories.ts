@@ -19,7 +19,7 @@ router.get('/', async (_req, res, next) => {
 
 router.get('/:id', async (req, res, next) => {
   try {
-    const category = await prisma.category.findUnique({ where: { id: req.params.id } });
+    const category = await prisma.category.findUnique({ where: { id: (req.params.id as string) } });
     sendSuccess(res, { data: category });
   } catch (error) {
     next(error);
@@ -44,7 +44,7 @@ router.post('/', authorize('ADMINISTRATOR'), async (req, res, next) => {
 router.patch('/:id', authorize('ADMINISTRATOR'), async (req, res, next) => {
   try {
     const category = await prisma.category.update({
-      where: { id: req.params.id },
+      where: { id: (req.params.id as string) },
       data: req.body,
     });
     sendSuccess(res, { data: category, message: 'Category updated' });
@@ -55,7 +55,7 @@ router.patch('/:id', authorize('ADMINISTRATOR'), async (req, res, next) => {
 
 router.delete('/:id', authorize('ADMINISTRATOR'), async (req, res, next) => {
   try {
-    await prisma.category.delete({ where: { id: req.params.id } });
+    await prisma.category.delete({ where: { id: (req.params.id as string) } });
     res.status(204).send();
   } catch (error) {
     next(error);

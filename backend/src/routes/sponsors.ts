@@ -8,7 +8,7 @@ const router = Router();
 router.get('/event/:eventId', async (req, res, next) => {
   try {
     const sponsors = await prisma.sponsor.findMany({
-      where: { eventId: req.params.eventId, isActive: true },
+      where: { eventId: (req.params.eventId as string), isActive: true },
       orderBy: { order: 'asc' },
     });
     sendSuccess(res, { data: sponsors });
@@ -28,14 +28,14 @@ router.post('/', authorize('ORGANIZER', 'ADMINISTRATOR'), async (req, res, next)
 
 router.patch('/:id', authorize('ORGANIZER', 'ADMINISTRATOR'), async (req, res, next) => {
   try {
-    const sponsor = await prisma.sponsor.update({ where: { id: req.params.id }, data: req.body });
+    const sponsor = await prisma.sponsor.update({ where: { id: (req.params.id as string) }, data: req.body });
     sendSuccess(res, { data: sponsor, message: 'Sponsor updated' });
   } catch (error) { next(error); }
 });
 
 router.delete('/:id', authorize('ORGANIZER', 'ADMINISTRATOR'), async (req, res, next) => {
   try {
-    await prisma.sponsor.delete({ where: { id: req.params.id } });
+    await prisma.sponsor.delete({ where: { id: (req.params.id as string) } });
     sendNoContent(res);
   } catch (error) { next(error); }
 });

@@ -1,13 +1,18 @@
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../prisma/client';
+import { getFirestore } from '../firebase';
 import { sendSuccess, sendCreated, sendNoContent } from '../utils/response';
-import { NotFoundError } from '../utils/errors';
+
+const firestore = getFirestore();
 
 export class ReviewController {
   async create(req: Request, res: Response, next: NextFunction) {
     try {
-      const existing = await prisma.review.findUnique({
-        where: { userId_eventId: { userId: req.user!.userId, eventId: req.body.eventId } },
+      const { eventId } = req.body;
+      const userId = req.user!.userId;
+
+      const existing = await prisma.review.findFirst({
+        where: { userId, eventId },
       });
       if (existing) {
         const updated = await prisma.review.update({
@@ -17,7 +22,7 @@ export class ReviewController {
         return sendSuccess(res, { data: updated, message: 'Review updated' });
       }
       const review = await prisma.review.create({
-        data: { ...req.body, userId: req.user!.userId },
+        data: { ...req.body, userId },
         include: { user: { select: { firstName: true, lastName: true, avatar: true } } },
       });
       sendCreated(res, review, 'Review submitted');
@@ -28,17 +33,22 @@ export class ReviewController {
 
   async getByEvent(req: Request, res: Response, next: NextFunction) {
     try {
+      const eventId = req.params.eventId as string;
       const reviews = await prisma.review.findMany({
-        where: { eventId: req.params.eventId, isApproved: true },
+        where: { eventId, isApproved: true },
         include: { user: { select: { firstName: true, lastName: true, avatar: true } } },
         orderBy: { createdAt: 'desc' },
       });
-      const stats = await prisma.review.aggregate({
-        where: { eventId: req.params.eventId, isApproved: true },
-        _avg: { rating: true },
-        _count: true,
-      });
-      sendSuccess(res, { data: { reviews, stats: { averageRating: stats._avg.rating || 0, total: stats._count } } });
+
+      const allSnap = await firestore.collection('reviews')
+        .where('eventId', '==', eventId)
+        .where('isApproved', '==', true)
+        .get();
+      const total = allSnap.size;
+      const ratings = allSnap.docs.map((d) => d.data().rating || 0);
+      const averageRating = total > 0 ? ratings.reduce((s, r) => s + r, 0) / total : 0;
+
+      sendSuccess(res, { data: { reviews, stats: { averageRating, total } } });
     } catch (error) {
       next(error);
     }
@@ -46,7 +56,12 @@ export class ReviewController {
 
   async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      await prisma.review.delete({ where: { id: req.params.id, userId: req.user!.userId } });
+      const id = req.params.id as string;
+      const review = await prisma.review.findUnique({ where: { id } });
+      if (!review || review.userId !== req.user!.userId) {
+        return sendNoContent(res);
+      }
+      await prisma.review.delete({ where: { id } });
       sendNoContent(res);
     } catch (error) {
       next(error);

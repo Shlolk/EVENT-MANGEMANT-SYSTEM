@@ -27,12 +27,12 @@ export class TicketController {
 
   async update(req: Request, res: Response, next: NextFunction) {
     try {
-      const ticket = await prisma.ticket.findUnique({ where: { id: req.params.id }, include: { event: true } });
+      const ticket = await prisma.ticket.findUnique({ where: { id: (req.params.id as string) }, include: { event: true } });
       if (!ticket) throw new NotFoundError('Ticket');
       if (ticket.event.organizerId !== req.user!.userId) throw new Error('Not authorized');
 
       const updated = await prisma.ticket.update({
-        where: { id: req.params.id },
+        where: { id: (req.params.id as string) },
         data: {
           ...req.body,
           ...(req.body.quantity && { available: req.body.quantity - ticket.sold }),
@@ -48,10 +48,10 @@ export class TicketController {
 
   async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      const ticket = await prisma.ticket.findUnique({ where: { id: req.params.id }, include: { event: true } });
+      const ticket = await prisma.ticket.findUnique({ where: { id: (req.params.id as string) }, include: { event: true } });
       if (!ticket) throw new NotFoundError('Ticket');
       if (ticket.event.organizerId !== req.user!.userId) throw new Error('Not authorized');
-      await prisma.ticket.update({ where: { id: req.params.id }, data: { isActive: false } });
+      await prisma.ticket.update({ where: { id: (req.params.id as string) }, data: { isActive: false } });
       sendSuccess(res, { message: 'Ticket deactivated' });
     } catch (error) {
       next(error);
@@ -61,7 +61,7 @@ export class TicketController {
   async getByEvent(req: Request, res: Response, next: NextFunction) {
     try {
       const tickets = await prisma.ticket.findMany({
-        where: { eventId: req.params.eventId, isActive: true },
+        where: { eventId: (req.params.eventId as string), isActive: true },
         orderBy: { price: 'asc' },
       });
       sendSuccess(res, { data: tickets });
